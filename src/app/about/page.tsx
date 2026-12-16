@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageMap } from "@/components/PageMap";
 import { Shot } from "@/components/Shot";
 import { photos } from "@/lib/media";
 import { activities, bySlug, education, fieldNotes, honors } from "@/lib/work";
@@ -14,6 +15,7 @@ export default function About() {
   return (
     <main id="main" className="wrap">
       <header className="page-head about-head">
+        <PageMap />
         <div>
           <h1>About</h1>
           <p className="lede">

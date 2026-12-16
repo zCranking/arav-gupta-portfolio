@@ -1,9 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import activity from "@/data/activity.json";
 import { Contours } from "@/components/Contours";
+import { Dive } from "@/components/Dive";
 import { Shot } from "@/components/Shot";
 import { media, photos } from "@/lib/media";
-import { fieldNotes, groups, site, type Project } from "@/lib/work";
+import { peaks, summit } from "@/lib/terrain";
+import { bySlug, fieldNotes, groups, site, type Project } from "@/lib/work";
+
+// The tallest hill, where the scroll dive lands.
+const top = peaks.find((p) => p.slug === summit)!;
+const topProject = bySlug(summit)!;
+const topRepo = (activity.repos as Record<string, { commits: number; days: number }>)[summit];
 
 const STATUS = { live: "Live demo", code: "Public code", private: "Private repo" } as const;
 
@@ -40,6 +48,19 @@ function Row({ p }: { p: Project }) {
 export default function Home() {
   return (
     <main id="main">
+      <Dive
+        x={top.x}
+        y={top.y}
+        h={top.h}
+        card={
+          <>
+            <p className="dive-kicker">{`Highest point: ${topRepo.commits} commits in ${topRepo.days} days`}</p>
+            <h2>{topProject.title}</h2>
+            <p>{topProject.oneLine}</p>
+            <Link href={`/work/${topProject.slug}`}>Read the write-up</Link>
+          </>
+        }
+      >
       <header className="hero">
         <Contours />
         <div className="wrap hero-text">
@@ -57,6 +78,7 @@ export default function Home() {
           </ul>
         </div>
       </header>
+      </Dive>
 
       <div className="wrap">
         <section className="section">

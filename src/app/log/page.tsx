@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import activity from "@/data/activity.json";
+import { PageMap } from "@/components/PageMap";
 import { Profile } from "@/components/Profile";
 import { bySlug, logbook } from "@/lib/work";
 
@@ -19,6 +20,7 @@ export default function Log() {
   return (
     <main id="main" className="wrap">
       <header className="page-head">
+        <PageMap />
         <h1>Log</h1>
         <p className="lede">
           {`${total} commits of mine since January 2024, one point per week. It only counts what's in git: robot code, school work, and the battalion don't show up, which is why the school year looks flat.`}

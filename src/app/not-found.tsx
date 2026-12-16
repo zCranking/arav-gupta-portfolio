@@ -9,7 +9,7 @@ export default function NotFound() {
     <main id="main" className="wrap lost">
       <svg viewBox={`0 0 ${W / 2} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="lost-map">
         {lines.map((d, k) => (
-          <path key={k} d={d} className="contour" />
+          <path key={k} d={d} pathLength={1} className="drawn" style={{ "--k": k } as React.CSSProperties} />
         ))}
       </svg>
       <h1>Off the map</h1>

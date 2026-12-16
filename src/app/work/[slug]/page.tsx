@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import activity from "@/data/activity.json";
 import { KeyNav } from "@/components/KeyNav";
+import { PageMap } from "@/components/PageMap";
 import { Shot } from "@/components/Shot";
 import { media, type Media } from "@/lib/media";
 import { detailed, isKeyTool, site, toolId } from "@/lib/work";
@@ -72,6 +73,7 @@ export default async function ProjectPage({ params }: Props) {
     <main id="main" className="wrap">
       <KeyNav prev={prev && `/work/${prev.slug}`} next={next && `/work/${next.slug}`} />
       <header className="project-head">
+        <PageMap slug={p.slug} />
         <h1>{p.title}</h1>
         <p className="lede">{p.oneLine}</p>
         <dl className="facts">

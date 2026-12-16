@@ -12,10 +12,10 @@ export const H = 520;
 export const INTERVAL = 4; // commits per contour line
 export const INDEX_EVERY = 5; // every 5th line is a heavier index contour
 
-// The hero is sized so the map scales to its height and is only ever cropped
-// from the left, never top or bottom. Anything left of x ~820 sits at y <= 135
-// so it clears the name even at the hero's 600px minimum height
-// (135/520 * 600 = 156px, while the name starts ~180px down).
+// The hero fills the first screen and the map is anchored right
+// (xMaxYMid slice), so on screens narrower than the map's 1200:520 it is only
+// ever cropped from the left. Anything left of x ~820 sits at y <= 135 so it
+// clears the name, which sits at the bottom of the hero.
 const PLACES: [slug: string, x: number, y: number, anchor?: "end"][] = [
   ["trn-global", 265, 115],
   ["athira", 450, 135],
@@ -37,15 +37,18 @@ export const peaks: Peak[] = PLACES.flatMap(([slug, x, y, anchor]) => {
   return [{ slug, title: p.short ?? p.title, x, y, h: r.commits, s: 42 + 9 * Math.sqrt(r.days) + r.commits * 0.45, anchor: anchor ?? "start" }];
 });
 
-// Below 1154px wide the hero sits at its 600px minimum, so the visible slice
-// of the map is narrower than 1000 units and starts at x = W - width * 520/600.
-// Each peak hides below the exact width where its label would be cut off.
-export const peakCss = peaks
-  .map((p) => {
-    const left = p.anchor === "end" ? p.x - 170 : p.x - 10;
-    return `@media (max-width:${Math.ceil(((W - left) * 600) / H)}px){.peak-${p.slug}{display:none}}`;
-  })
-  .join("");
+// The visible slice of the map starts at x = W - H * (width / height), so a
+// label is whole while the screen's aspect ratio is at least (W - left) / H.
+// Each peak hides below that ratio (+12 units for the scrollbar's width).
+// Below 560px tall the hero stops shrinking and the ratio no longer holds, so
+// the labels hide there too.
+export const peakCss =
+  peaks
+    .map((p) => {
+      const left = p.anchor === "end" ? p.x - 170 : p.x - 10;
+      return `@media (max-aspect-ratio:${Math.ceil(W - left + 12)}/${H}){.peak-${p.slug}{display:none}}`;
+    })
+    .join("") + "@media (max-height:560px){.peak{display:none}}";
 
 // The tallest hill gets the one red survey mark; the rest are ink.
 export const summit = peaks.reduce((a, b) => (b.h > a.h ? b : a)).slug;

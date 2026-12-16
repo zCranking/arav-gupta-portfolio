@@ -22,6 +22,7 @@ export function Contours() {
         {lines.map((l) => (
           <path key={l.level} d={l.d} className={l.index ? "contour contour-index" : "contour"} style={{ "--k": l.k } as React.CSSProperties} />
         ))}
+        <g className="peaks">
         {peaks.map((p, i) => (
           <Link
             key={p.slug}
@@ -37,6 +38,7 @@ export function Contours() {
             </text>
           </Link>
         ))}
+        </g>
       </svg>
       <MapReadout peaks={peaks} />
       <p className="legend">

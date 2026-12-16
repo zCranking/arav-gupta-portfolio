@@ -30,7 +30,7 @@ export function Profile({ weeks, marks }: { weeks: Week[]; marks: Mark[] }) {
   };
 
   return (
-    <div className="profile">
+    <div className="profile" data-draw="">
       <svg
         viewBox={`0 0 ${VW} ${VH}`}
         role="img"
@@ -59,7 +59,7 @@ export function Profile({ weeks, marks }: { weeks: Week[]; marks: Mark[] }) {
           </text>
         ))}
         <path d={area} className="profile-area" />
-        <path d={line} className="profile-line" />
+        <path d={line} className="profile-line" pathLength={1} />
         {marks.map((m) => {
           const k = at(m.week);
           return k < 0 ? null : (

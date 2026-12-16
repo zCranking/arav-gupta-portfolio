@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageMap } from "@/components/PageMap";
 import { detailed, toolbox, toolId } from "@/lib/work";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function Tools() {
   return (
     <main id="main" className="wrap">
       <header className="page-head">
+        <PageMap />
         <h1>Tools</h1>
         <p className="lede">What I reach for, grouped by what it&apos;s for. The grid below shows which project used what.</p>
       </header>
