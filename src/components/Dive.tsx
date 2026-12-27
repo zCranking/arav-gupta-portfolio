@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { clamp, easeOut, lerp, onFrame, range, reducedMotion, smoothstep } from "@/lib/motion";
 
 // The homepage's one scroll moment: the hero pins, the camera drops into the
-// tallest hill, and its rings open around that project's card. Scroll writes
+// featured hill, and its rings open around that project's card. Scroll writes
 // styles straight onto elements from the site's one rAF loop; nothing goes
 // through React state. Without JS (or if it fails to load) or with reduced
 // motion, the hero is the plain static map.
@@ -36,8 +36,12 @@ export function Dive({ x, y, h, card, children }: { x: number; y: number; h: num
     const fade = [...pin.querySelectorAll<HTMLElement | SVGElement>(".peak:not(.peak-top), .legend, .readout")];
     // .peak fades in with a CSS animation, which outranks plain inline styles.
     // Leave it alone at full opacity so that entrance still plays at the top of the page.
-    const opacity = (el: HTMLElement | SVGElement, v: number) =>
-      v >= 1 ? el.style.removeProperty("opacity") : el.style.setProperty("opacity", String(v), "important");
+    const opacity = (el: HTMLElement | SVGElement, v: number) => {
+      if (v >= 1) el.style.removeProperty("opacity");
+      else el.style.setProperty("opacity", String(v), "important");
+      // faded out means not clickable or focusable either
+      el.style.visibility = v <= 0 ? "hidden" : "";
+    };
 
     // Where the summit sits inside the svg's own box, in pixels. Read with the transform cleared.
     let sx = 0, sy = 0, w = 0, hh = 0;
@@ -81,7 +85,8 @@ export function Dive({ x, y, h, card, children }: { x: number; y: number; h: num
       const e = Math.round(h * t);
       if (elev && e !== shownElev) {
         shownElev = e;
-        elev.textContent = `elev. ${e}`;
+        // edit the text node in place: replacing it would wake <Motion>'s MutationObserver
+        elev.firstChild!.nodeValue = `elev. ${e}`;
       }
 
       const c = easeOut(range(p, 0.7, 0.92));
@@ -127,7 +132,7 @@ export function Dive({ x, y, h, card, children }: { x: number; y: number; h: num
       svg.style.transform = "";
       map?.style.removeProperty("--q");
       map?.style.removeProperty("transform");
-      for (const el of [...fade, summitLabel]) el?.style.removeProperty("opacity");
+      for (const el of [...fade, summitLabel]) if (el) opacity(el, 1);
     };
   }, [x, y, h]);
 

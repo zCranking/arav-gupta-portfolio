@@ -19,11 +19,11 @@ export const INDEX_EVERY = 5; // every 5th line is a heavier index contour
 const PLACES: [slug: string, x: number, y: number, anchor?: "end"][] = [
   ["trn-global", 265, 115],
   ["athira", 450, 135],
-  ["veritas", 630, 95],
+  ["chronologix", 630, 95],
   ["prediction-market", 800, 135],
-  ["chronologix", 975, 265],
+  ["veritas", 1035, 220], // the featured hill: far enough from its neighbors to keep closed rings of its own
   ["signal-to-ticket", 1150, 140, "end"],
-  ["wayfare", 1090, 410, "end"],
+  ["wayfare", 1130, 460, "end"],
   ["quant-strategies", 880, 445],
 ];
 
@@ -50,8 +50,8 @@ export const peakCss =
     })
     .join("") + "@media (max-height:560px){.peak{display:none}}";
 
-// The tallest hill gets the one red survey mark; the rest are ink.
-export const summit = peaks.reduce((a, b) => (b.h > a.h ? b : a)).slug;
+// The featured hill gets the one red survey mark and the homepage dive; the rest are ink.
+export const summit = "veritas";
 
 // Edge ids: 0 top, 1 right, 2 bottom, 3 left. Case bits: tl=8 tr=4 br=2 bl=1.
 const CASES: number[][][] = [

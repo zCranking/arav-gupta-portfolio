@@ -1,4 +1,5 @@
-import { INDEX_EVERY, levels, peaks, trace } from "@/lib/terrain";
+import { clamp } from "@/lib/motion";
+import { H, INDEX_EVERY, W, levels, peaks, trace } from "@/lib/terrain";
 
 // A fragment of the home map behind an inner page's header, so every page
 // sits on the same ground. On a project page it's centred on that project's
@@ -8,8 +9,9 @@ const lines = levels(peaks).map((l, k) => ({ d: trace(peaks, l, 14), index: (k +
 
 export function PageMap({ slug }: { slug?: string }) {
   const p = peaks.find((q) => q.slug === slug);
-  // no hill of its own: open country between Veritas and Prediction Market
-  const [cx, cy] = p ? [p.x, p.y] : [700, 230];
+  // no hill of its own: open country between Chronologix and Prediction Market
+  // clamped so the 600x340 crop never runs off the edge of the map
+  const [cx, cy] = p ? [clamp(p.x, 300, W - 300), clamp(p.y, 170, H - 170)] : [700, 230];
   return (
     <svg className="page-map" viewBox={`${cx - 300} ${cy - 170} 600 340`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {lines.map((l, k) => (

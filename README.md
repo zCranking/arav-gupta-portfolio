@@ -27,7 +27,7 @@ The site picks the day or night map from the visitor's local time (day from 7:00
 
 ## The map
 
-The hero is a contour map where each hill is a project and its height is Arav's own commits in that repo (teammates' commits are excluded). `npm run snapshot` re-reads the local repos (sibling folders of this one) and rewrites `src/data/activity.json`; commit that file, since the build server doesn't have the other repos. Peak positions are hand-placed in `src/lib/terrain.ts` inside a zone that stays visible at every window size, and each peak hides below the exact width where its label would be cut off.
+The hero is a contour map where each hill is a project and its height is Arav's own commits in that repo (teammates' commits are excluded). `npm run snapshot` re-reads the local repos (sibling folders of this one) and rewrites `src/data/activity.json`; commit that file, since the build server doesn't have the other repos. The homepage dive lands on the featured project, set by `summit` in `src/lib/terrain.ts`. Peak positions are hand-placed in `src/lib/terrain.ts` inside a zone that stays visible at every window size, and each peak hides below the exact width where its label would be cut off.
 
 ## Deploying
 

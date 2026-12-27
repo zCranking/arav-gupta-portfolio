@@ -40,7 +40,6 @@ export function ThemeToggle() {
       role="switch"
       aria-checked={dark}
       className="theme-toggle"
-      data-theme-now={theme ?? undefined}
       title={`Switch to the ${dark ? "day" : "night"} map`}
       onClick={flip}
     >

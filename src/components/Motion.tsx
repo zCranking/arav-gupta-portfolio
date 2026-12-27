@@ -76,11 +76,13 @@ export function Motion() {
 
       if (nav) {
         // Which way the visitor is going; small jitters don't flip it.
+        // prevY only moves with them, so a slow scroll still adds up.
         const dy = y - prevY;
-        prevY = y;
+        if (Math.abs(dy) > 3) {
+          prevY = y;
+          navBack = dy < 0;
+        }
         if (y <= 2) navBack = false;
-        else if (dy < -3) navBack = true;
-        else if (dy > 3) navBack = false;
         if (navBack || y > 260) {
           // away from the top: hidden going down, back (on a solid ground) going up
           nav.classList.add("nav-solid");

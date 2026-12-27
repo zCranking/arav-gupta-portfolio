@@ -321,11 +321,11 @@ a.quiet:hover { color: var(--water); text-decoration-color: currentColor; }
   .peak, .legend, .readout { display: none; }
 }
 
-/* ---- The dive: the hero pins and the camera drops into the tallest hill.
+/* ---- The dive: the hero pins and the camera drops into the featured hill.
    Only with JS and full motion; otherwise the hero is the static map. ---- */
 
 .dive { position: relative; margin-top: -4.25rem; }
-.contours { transform-origin: 0 0; }
+.contours { transform-origin: 0 0; overflow: visible; } /* the dive pans past the svg's own box on phones */
 .dive-travel, .dive-card { display: none; }
 .dive.on .dive-pin { position: sticky; top: 0; }
 .dive.on .dive-travel { display: block; height: 140svh; }
@@ -415,7 +415,7 @@ a.quiet:hover { color: var(--water); text-decoration-color: currentColor; }
 
 /* ---- Spring pops: tool dots land once their row has risen ---- */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .js:not(.no-motion) :is(.toolgroup, .matrix tbody tr) :is(.uses i, .dot) {
     transform: scale(0);
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -774,6 +774,12 @@ a.quiet:hover { color: var(--water); text-decoration-color: currentColor; }
 @media print {
   :root { --paper: #fff; --ink: #000; --muted: #333; --rule: #bbb; --water: #000; color-scheme: light; }
   .nav, .footer, .skip, .resume-actions, .pager, .slot, .theme-toggle, .map { display: none !important; }
+  /* undo what the scroll effects wrote inline, wherever the page was scrolled to */
+  .hero-text { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  .dive.on :is(.dive-travel, .dive-card, .dive-gauge) { display: none; }
+  .profile { --d: 1 !important; }
+  .dive.on .dive-pin { position: static; }
+  .dot, .uses i { print-color-adjust: exact; } /* the dots are background color, which browsers skip */
   body { font-size: 10.5pt; }
   .resume { padding: 0; max-width: none; }
   .resume-head h1 { font-size: 22pt; }

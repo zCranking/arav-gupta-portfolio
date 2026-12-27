@@ -67,5 +67,4 @@ export const REVEAL = [
   ".resume-head",
   ".resume section",
   ".lost > :not(svg)",
-  ".footer",
 ].join(",");
